@@ -11,4 +11,5 @@ urlpatterns = [
     path('app/<int:pk>/status/', views.alterar_status, name='alterar_status'),
     path('categorias/', views.lista_categorias, name='lista_categorias'),
     path('categorias/nova/', views.criar_categoria, name='criar_categoria'),
+    path('categorias/<int:pk>/excluir/',views.excluir_categoria,name='excluir_categoria'),
 ]

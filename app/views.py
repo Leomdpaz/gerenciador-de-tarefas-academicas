@@ -109,3 +109,18 @@ def criar_categoria(request):
     else:
         form = CategoriaForm()
     return render(request, 'app/formulario.html', {'form': form, 'titulo_pagina': 'Nova categoria'})
+
+def excluir_categoria(request, pk):
+    categoria = get_object_or_404(Categoria, pk=pk)
+
+    if request.method == 'POST':
+        if Tarefa.objects.filter(categoria=categoria).exists():
+            messages.error(
+                request,
+                'Não é possível excluir esta categoria porque existem tarefas vinculadas a ela.'
+            )
+        else:
+            categoria.delete()
+            messages.success(request, 'Categoria excluída com sucesso.')
+
+    return redirect('lista_categorias')
