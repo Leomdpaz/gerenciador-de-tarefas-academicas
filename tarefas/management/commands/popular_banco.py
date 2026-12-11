@@ -17,8 +17,8 @@ class Command(BaseCommand):
             categoria, _ = Categoria.objects.get_or_create(nome=nome, defaults={'descricao': descricao})
             categorias[nome] = categoria
         exemplos = [
-            ('Revisar fundamentos de Python', 'Revisar funções, listas e dicionários.', 'Programação', 'alta', 'pendente'),
-            ('Praticar orientação a objetos', 'Resolver exercícios de classes e objetos.', 'Programação', 'media', 'andamento'),
+            ('Revisar unidades básicas de Cibersegurança', 'Revisar funções, listas e dicionários.', 'Programação', 'alta', 'pendente'),
+            ('Praticar XSS injection', 'Resolver exercícios de classes e objetos.', 'Programação', 'media', 'andamento'),
             ('Finalizar exercício de Django', 'Concluir as views e os templates.', 'Programação', 'alta', 'pendente'),
             ('Estudar consultas SQL', 'Praticar SELECT, JOIN e GROUP BY.', 'Banco de Dados', 'media', 'concluida'),
             ('Revisar normalização', 'Estudar as formas normais.', 'Banco de Dados', 'baixa', 'pendente'),

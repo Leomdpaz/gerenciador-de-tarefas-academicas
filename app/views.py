@@ -29,8 +29,11 @@ def lista_tarefas(request):
     if categoria_id:
         tarefas = tarefas.filter(categoria_id=categoria_id)
     return render(request, 'app/lista.html', {
-        'app': tarefas, 'categorias': Categoria.objects.all(),
-        'busca': busca, 'status_selecionado': status, 'categoria_selecionada': categoria_id,
+    'tarefas': tarefas,
+    'categorias': Categoria.objects.all(),
+    'busca': busca,
+    'status_selecionado': status,
+    'categoria_selecionada': categoria_id,
     })
 
 
